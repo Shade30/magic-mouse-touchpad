@@ -32,6 +32,16 @@ are untested.
 
 ## Install
 
+On Arch Linux, build and install the package:
+
+```bash
+cd packaging/arch
+makepkg -si
+sudo systemctl enable --now magic-mouse-touchpad
+```
+
+On other distributions, install manually:
+
 ```bash
 cargo build --release
 sudo install -m 0755 target/release/magic-mouse-touchpad /usr/local/bin/
