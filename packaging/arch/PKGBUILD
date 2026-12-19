@@ -1,7 +1,7 @@
 # Maintainer: Sergey Fedorov
 
 pkgname=magic-mouse-touchpad-git
-pkgver=0.1.0.r2.g3d72989
+pkgver=0.1.0.r3.g82116c1
 pkgrel=1
 pkgdesc='Turns the touch surface of an Apple Magic Mouse into a regular touchpad'
 arch=('x86_64')
@@ -13,6 +13,7 @@ provides=('magic-mouse-touchpad')
 conflicts=('magic-mouse-touchpad')
 backup=('etc/magic-mouse-touchpad.conf')
 options=('!debug')
+install=magic-mouse-touchpad.install
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
