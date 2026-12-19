@@ -389,7 +389,7 @@ impl TouchSource {
             Err(error) => return Err(error),
         };
         let mut frames = Vec::new();
-        for event in data[..length].chunks_exact(INPUT_EVENT_SIZE) {
+        for event in data[..length].as_chunks::<INPUT_EVENT_SIZE>().0 {
             let fields = &event[INPUT_EVENT_SIZE - 8..];
             let kind = u16::from_ne_bytes([fields[0], fields[1]]);
             let code = u16::from_ne_bytes([fields[2], fields[3]]);
@@ -832,7 +832,9 @@ mod tests {
 
     fn decode(bytes: &[u8]) -> Vec<(u16, u16, i32)> {
         bytes
-            .chunks_exact(INPUT_EVENT_SIZE)
+            .as_chunks::<INPUT_EVENT_SIZE>()
+            .0
+            .iter()
             .map(|event| {
                 let fields = &event[INPUT_EVENT_SIZE - 8..];
                 (

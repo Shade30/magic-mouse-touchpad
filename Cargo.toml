@@ -2,6 +2,7 @@
 name = "magic-mouse-touchpad"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
 description = "Shows the Magic Mouse touch surface to the system as a separate touchpad"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Shade30/magic-mouse-touchpad"
