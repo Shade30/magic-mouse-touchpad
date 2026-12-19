@@ -1,0 +1,16 @@
+[package]
+name = "magic-mouse-touchpad"
+version = "0.1.0"
+edition = "2021"
+description = "Shows the Magic Mouse touch surface to the system as a separate touchpad"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Shade30/magic-mouse-touchpad"
+readme = "README.md"
+keywords = ["magic-mouse", "touchpad", "uinput", "libinput", "linux"]
+categories = ["hardware-support"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

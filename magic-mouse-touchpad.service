@@ -1,0 +1,16 @@
+[Unit]
+Description=Magic Mouse touch surface as a virtual touchpad
+After=bluetooth.service
+
+[Service]
+EnvironmentFile=-/etc/magic-mouse-touchpad.conf
+ExecStart=/usr/local/bin/magic-mouse-touchpad
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+PrivateNetwork=true
+
+[Install]
+WantedBy=multi-user.target
